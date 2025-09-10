@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>D3A1_miPagConceptualweb</title>
+
+  <!-- Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    /* Paleta por variables CSS (funciona con Tailwind CDN usando valores arbitrarios) */
+    :root {
+      /* Default = análoga rosa–fucsia–morado */
+      --bg: #fff1f7;
+      --text: #111827;      /* gray-900 */
+      --muted: #6b7280;     /* gray-500 */
+      --card: #ffffff;
+      --border: #e5e7eb;    /* gray-200 */
+      --primary: #c026d3;   /* fuchsia-600 */
+      --primary-contrast: #ffffff;
+      --grad-from: #ec4899; /* pink-500 */
+      --grad-via:  #c026d3; /* fuchsia-600 */
+      --grad-to:   #7e22ce; /* purple-700 */
+    }
+    (function(){
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+      const savedPalette = localStorage.getItem('palette');
+      if (savedPalette) {
+        try { const p = JSON.parse(savedPalette); for (const k in p) document.documentElement.style.setProperty(k, p[k]); } catch {}
+      }
+    })();
+  </style>
+</head>
+<body class="bg-[var(--bg)] text-[var(--text)] dark:bg-gray-900 dark:text-gray-100">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 backdrop-blur bg-white/70 dark:bg-gray-800/70 border-b border-[var(--border)] dark:border-gray-700">
+  <div class="max-w-7xl mx-auto flex justify-between items-center h-16 px-4">
+    <a href="#" class="flex items-center gap-2">
+      <span class="inline-block w-7 h-7 rounded-xl bg-gradient-to-br from-[var(--grad-from)] via-[var(--grad-via)] to-[var(--grad-to)]"></span>
+      <span class="font-semibold">Piñatas Personalizadas</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+      <a href="#galeria" class="hover:text-[var(--grad-via)]">Galería</a>
+      <a href="#proceso" class="hover:text-[var(--grad-via)]">Proceso</a>
+      <a href="#contacto" class="hover:text-[var(--grad-via)]">Contacto</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button id="paletteToggle" class="px-3 py-2 rounded-lg border border-[var(--border)] dark:border-gray-600 text-sm">Colores</button>
+      <button id="themeToggle" class="px-3 py-2 rounded-lg border border-[var(--border)] dark:border-gray-600 text-sm">Tema</button>
+    </div>
+  </div>
+</header>
+
+  <!-- Hero -->
+  <section class="max-w-7xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-10 items-center">
+  <div>
+    <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+      Celebra a lo <span class="bg-gradient-to-r from-[var(--grad-from)] via-[var(--grad-via)] to-[var(--grad-to)] bg-clip-text text-transparent">GRANDE</span> con piñatas personalizadas
+    </h1>
+    <p class="mt-4 text-lg text-[var(--muted)]">Diseños únicos inspirados en teoría del color. Cambia la paleta con el botón <strong>Colores</strong>.</p>
+    <div class="mt-6 flex gap-3">
+      <a href="#contacto" class="px-5 py-3 bg-[var(--primary)] text-[var(--primary-contrast)] rounded-lg font-semibold hover:opacity-90">Pedir cotización</a>
+      <a href="#galeria" class="px-5 py-3 border border-[var(--border)] dark:border-gray-600 rounded-lg font-semibold hover:border-[var(--grad-via)]">Ver galería</a>
+    </div>
+  </div>
+  <div>
+    <img src="pinata.jpeg" alt="Piñata personalizada" class="rounded-2xl shadow-xl border border-[var(--border)] dark:border-gray-700">
+  </div>
+</section>
+
+  <!-- Proceso -->
+  <section id="proceso" class="max-w-7xl mx-auto px-4 py-16 grid md:grid-cols-3 gap-6">
+  <div class="p-6 bg-[var(--card)] dark:bg-gray-800 rounded-xl shadow border border-[var(--border)] dark:border-gray-700">
+    <h3 class="font-semibold">1) Idea</h3>
+    <p class="text-sm text-[var(--muted)] dark:text-gray-300">Me cuentas tu idea y elegimos la paleta.</p>
+  </div>
+  <div class="p-6 bg-[var(--card)] dark:bg-gray-800 rounded-xl shadow border border-[var(--border)] dark:border-gray-700">
+    <h3 class="font-semibold">2) Diseño</h3>
+    <p class="text-sm text-[var(--muted)] dark:text-gray-300">Defino materiales y texturas con contraste visual.</p>
+  </div>
+  <div class="p-6 bg-[var(--card)] dark:bg-gray-800 rounded-xl shadow border border-[var(--border)] dark:border-gray-700">
+    <h3 class="font-semibold">3) Entrega</h3>
+    <p class="text-sm text-[var(--muted)] dark:text-gray-300">Entrega puntual y fotos listas para redes.</p>
+  </div>
+</section>
+
+  <!-- Galería -->
+  <section id="galeria" class="bg-[var(--card)] dark:bg-gray-800 border-y border-[var(--border)] dark:border-gray-700">
+  <div class="max-w-7xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-extrabold">Galería</h2>
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <img src="pinata.jpeg" alt="Ejemplo piñata" class="rounded-xl shadow border border-[var(--border)] dark:border-gray-700">
+      <div class="border-2 border-dashed border-[var(--border)] dark:border-gray-600 rounded-xl flex items-center justify-center">Espacio para más fotos</div>
+      <div class="border-2 border-dashed border-[var(--border)] dark:border-gray-600 rounded-xl flex items-center justify-center">Espacio para más fotos</div>
+    </div>
+  </div>
+</section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="max-w-7xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+  <div>
+    <h2 class="text-3xl font-extrabold">Contacto</h2>
+    <p class="mt-2 text-[var(--muted)] dark:text-gray-300">WhatsApp e Instagram disponibles.</p>
+    <div class="mt-6 flex gap-3">
+      <a href="https://wa.me/525516067892" target="_blank" class="px-4 py-2 bg-[var(--grad-to)] text-white rounded-lg font-semibold hover:opacity-90">WhatsApp</a>
+      <a href="https://instagram.com/joahan_morap" target="_blank" class="px-4 py-2 border border-[var(--border)] dark:border-gray-600 rounded-lg font-semibold hover:border-[var(--grad-via)]">Instagram</a>
+      <a href="mailto:joahanmoralesuwu@gmail.com?subject=Pi%C3%B1ata%20personalizada&body=Hola%2C%20quiero%20una%20cotizaci%C3%B3n%20para%20una%20pi%C3%B1ata." class="px-4 py-2 border border-[var(--border)] dark:border-gray-600 rounded-lg font-semibold hover:border-[var(--grad-via)]">Correo</a>
+    </div>
+  </div>
+  <div class="flex items-center gap-4 p-6 bg-[var(--card)] dark:bg-gray-800 rounded-xl border border-[var(--border)] dark:border-gray-700">
+    <img src="avatar.png" alt="Avatar" class="w-20 h-20 rounded-xl border border-[var(--border)] dark:border-gray-700">
+    <p class="text-sm text-[var(--muted)] dark:text-gray-300">Soy Joahan. Te asesoro para que tu piñata quede exacta a tu idea.</p>
+  </div>
+</section>
+
+  <footer class="py-10 text-center text-sm text-[var(--muted)] dark:text-gray-400">
+  © <span id="year"></span> D3A1_miPagConceptualweb
+</footer>
+
+  <script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  });
+
+  const palettes = [
+    // 0) Análogos rosa–fucsia–morado (default)
+    {
+      '--bg':'#fff1f7','--text':'#111827','--muted':'#6b7280','--card':'#ffffff','--border':'#e5e7eb',
+      '--primary':'#c026d3','--primary-contrast':'#ffffff',
+      '--grad-from':'#ec4899','--grad-via':'#c026d3','--grad-to':'#7e22ce'
+    },
+    // 1) Complementarios naranja–azul (más contraste)
+    {
+      '--bg':'#fff7ed','--text':'#0f172a','--muted':'#64748b','--card':'#ffffff','--border':'#e2e8f0',
+      '--primary':'#ea580c','--primary-contrast':'#ffffff',
+      '--grad-from':'#f59e0b','--grad-via':'#ea580c','--grad-to':'#2563eb'
+    },
+    // 2) Tríada verde–rosa–azul cielo (lúdica)
+    {
+      '--bg':'#ecfeff','--text':'#0b1324','--muted':'#4b5563','--card':'#ffffff','--border':'#e5e7eb',
+      '--primary':'#10b981','--primary-contrast':'#081c15',
+      '--grad-from':'#10b981','--grad-via':'#ec4899','--grad-to':'#0ea5e9'
+    },
+    // 3) Análogos cálidos amarillo–naranja–rojo
+    {
+      '--bg':'#fffbeb','--text':'#111827','--muted':'#6b7280','--card':'#ffffff','--border':'#fde68a',
+      '--primary':'#f59e0b','--primary-contrast':'#111827',
+      '--grad-from':'#f59e0b','--grad-via':'#ef4444','--grad-to':'#dc2626'
+    }
+  ];
+  let idx = 0;
+  function applyPalette(p){ for (const k in p) document.documentElement.style.setProperty(k, p[k]); localStorage.setItem('palette', JSON.stringify(p)); }
+  document.getElementById('paletteToggle').addEventListener('click', () => { idx = (idx + 1) % palettes.length; applyPalette(palettes[idx]); });
+</script>
+</body>
+</html>
